@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="1"
+    resolveFromConfigFile="true"
+    findUnusedCode="false"
+    findUnusedBaselineEntry="true"
+    ensureOverrideAttribute="false"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="src" />
+        <ignoreFiles>
+            <directory name="vendor" />
+        </ignoreFiles>
+    </projectFiles>
+    <issueHandlers>
+        <!-- Configuration values are user data typed as mixed by design; every
+             other Mixed* issue stays an error. -->
+        <MixedAssignment errorLevel="suppress" />
+        <!-- Loading configuration and cache files by path is the purpose of
+             these two classes; their results are type-checked after loading. -->
+        <UnresolvableInclude>
+            <errorLevel type="suppress">
+                <file name="src/Config/ConfigLoader.php" />
+                <file name="src/Support/PhpArrayFile.php" />
+            </errorLevel>
+        </UnresolvableInclude>
+    </issueHandlers>
+</psalm>
